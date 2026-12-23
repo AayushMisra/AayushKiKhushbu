@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aayush Ki Khushbu | Wedding Invitation</title>
+<meta name="description" content="Aayush and Khushbu invite you to their wedding, 9 to 12 March 2027, in Ayodhya and Kanpur.">
+<meta name="theme-color" content="#0a4f28">
+<meta property="og:title" content="Aayush Ki Khushbu">
+<meta property="og:description" content="You are invited to our wedding, 9 to 12 March 2027.">
+<meta property="og:image" content="assets/logo.jpeg">
+<link rel="icon" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0a4f28; --green-deep:#073a1d; --gold:#d9a514; --gold-ink:#805a08;
+  --ivory:#fef7ec; --aqua:#d5efeb; --pink:#ee9a94; --ink:#26382c;
+  --display:'Tiro Devanagari Hindi',Georgia,serif; --body:'Mukta',system-ui,sans-serif;
+  /* the flower band from the logo's border */
+  --band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Crect width='38' height='38' fill='%23fdeaa8'/%3E%3Cg fill='none' stroke='%23c8920c' stroke-width='1.5'%3E%3Cg id='a'%3E%3Cellipse cx='19' cy='11.5' rx='3.4' ry='4.6'/%3E%3Cellipse cx='19' cy='26.5' rx='3.4' ry='4.6'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(45 19 19)'/%3E%3Cuse href='%23a' transform='rotate(90 19 19)'/%3E%3Cuse href='%23a' transform='rotate(135 19 19)'/%3E%3C/g%3E%3Ccircle cx='19' cy='19' r='2.4' fill='%23c8920c'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1.0625rem/1.65 var(--body);overflow-x:hidden}
+body.closed{overflow:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--green);line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(2rem,6vw,2.9rem)}
+a{color:inherit}
+.wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto}
+section{padding:clamp(4rem,10vw,7rem) 0}
+.center{text-align:center}
+.band{height:30px;background:var(--band) center/30px 30px repeat-x;border-block:2px solid var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.5rem 1.4rem;border-radius:6px;border:1.5px solid var(--green);background:transparent;color:var(--green);font:600 1rem/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--green);color:#fff}
+.btn.solid{background:var(--green);color:#fff}
+.btn.solid:hover{background:var(--green-deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3vh,1.75rem);padding:1.25rem;background:
+  radial-gradient(circle at 10% 15%,var(--aqua),transparent 32%),radial-gradient(circle at 92% 80%,var(--aqua),transparent 34%),var(--ivory);transition:transform 1s cubic-bezier(.7,0,.2,1),visibility 0s 1s}
+#cover img{display:block;width:min(92vw,74vh,40rem);height:auto}
+#cover.open{transform:translateY(-100%);visibility:hidden}
+
+/* welcome */
+.welcome{position:relative;padding:clamp(3.5rem,9vw,6rem) 0 clamp(17rem,46vw,31rem);text-align:center;isolation:isolate}
+.welcome::before{content:"";position:absolute;inset:auto 0 0;height:clamp(20rem,56vw,42rem);z-index:-1;background:url(assets/garden.jpeg) center bottom/cover;-webkit-mask-image:linear-gradient(transparent,#000 48%);mask-image:linear-gradient(transparent,#000 48%)}
+.ganesha{width:84px;height:auto}
+.invoke{font-family:var(--display);font-size:1.2rem;color:var(--gold-ink);margin:.75rem 0 1.75rem}
+.welcome h1{font-size:clamp(2.9rem,11vw,5.75rem);line-height:1.08}
+.welcome h1 span{color:var(--gold-ink);font-size:.6em}
+.lead{max-width:34rem;margin:1.4rem auto 0;font-size:1.17rem}
+.dates{font-family:var(--display);font-size:clamp(1.4rem,4.5vw,1.9rem);color:var(--green);margin-top:1.5rem}
+
+/* verse */
+.verse{background:var(--green);color:#f4ecd5;text-align:center}
+.verse blockquote{margin:0;font:400 clamp(1.45rem,5vw,2.4rem)/1.65 var(--display);color:#fbdc83}
+.verse p{max-width:36rem;margin:1.1rem auto 0}
+
+/* families */
+.families{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;margin-top:3rem;text-align:center}
+.families h3{font-size:clamp(2.3rem,6vw,3.4rem)}
+.families .and{font:italic 2.4rem var(--display);color:var(--gold-ink)}
+
+/* arrow across the cover */
+#cover .arrow{position:absolute;left:0;top:46%;width:min(80vw,34rem);transform:translateX(-110%);pointer-events:none}
+#cover.shot .arrow{animation:shoot .75s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes shoot{to{transform:translateX(110vw)}}
+
+/* the breaking of the bow */
+.bow{position:relative;height:100vh;height:100svh;min-height:36rem;padding:clamp(3.5rem,10vh,6rem) 1.25rem 2rem;overflow:hidden;text-align:center;color:#f4ecd5;background:#04180d;display:flex;flex-direction:column;align-items:center}
+.bow canvas{position:absolute;inset:0;width:100%;height:100%}
+.bow>:not(canvas){position:relative}
+.bow h2{color:#fbdc83}
+.bow-verse{margin:auto;opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+.bow-verse blockquote{margin:0;font:400 clamp(1.45rem,5vw,2.4rem)/1.65 var(--display);color:#fbdc83}
+.bow-verse p{margin-top:1rem}
+.bow-verse .arrow{display:block;width:min(74vw,26rem);margin:2rem auto 0;transform:translateX(-110vw)}
+.bow.broken .bow-verse{opacity:1;transform:none}
+.bow.broken .arrow{transform:none;transition:transform .9s cubic-bezier(.1,.8,.2,1) 1s}
+.bow .btn{border-color:#fbdc83;color:#fbdc83;visibility:hidden}
+.bow .btn:hover{background:#fbdc83;color:var(--green-deep)}
+.bow.broken .btn{visibility:visible}
+
+/* events */
+.events{background:linear-gradient(180deg,transparent,var(--aqua) 18%,var(--aqua) 82%,transparent)}
+.count{margin-top:.6rem;font-size:1.17rem}
+.day{display:grid;grid-template-columns:11rem 1fr;gap:1rem 3rem;padding:2.2rem 0;border-top:1.5px solid var(--gold)}
+.days{margin-top:3rem;border-bottom:1.5px solid var(--gold)}
+.num{font:400 4.2rem/1 var(--display);color:var(--green)}
+.when{color:var(--gold-ink);font-weight:600}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem;align-content:center}
+.day h3{font-size:1.75rem}
+
+/* venues */
+.venues{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+.venues h3{font-size:1.75rem}
+.venues address{font-style:normal;margin:.6rem 0 1.3rem;max-width:26rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* diyas */
+.close{background:var(--green-deep);color:#f4ecd5;text-align:center}
+.close h2{color:#fbdc83}
+.close p{max-width:34rem;margin:1rem auto 0}
+.diyas{display:flex;justify-content:center;gap:clamp(.1rem,2vw,1.25rem);margin:2.2rem 0 .5rem}
+.diya{width:62px;height:84px;padding:0;border:0;background:none;cursor:pointer}
+.diya svg{width:100%;height:100%;overflow:visible}
+.flame{opacity:0;transform:scale(.2);transform-origin:32px 50px;transition:opacity .4s,transform .4s}
+.diya[aria-pressed=true] .flame{opacity:1;transform:none;filter:drop-shadow(0 0 10px #ffc34a)}
+.close .row{justify-content:center;margin-top:2.2rem}
+.close .btn{border-color:#fbdc83;color:#fbdc83}
+.close .btn:hover,.close .btn.solid{background:#fbdc83;color:var(--green-deep)}
+.sign{font-family:var(--display);font-size:1.3rem}
+
+#music{position:fixed;right:1rem;bottom:1rem;z-index:10;width:46px;padding:0;border-radius:50%;background:var(--ivory)}
+#music:hover{background:var(--green)}
+#toast{position:fixed;left:50%;bottom:5rem;z-index:30;transform:translateX(-50%);padding:.6rem 1.2rem;border-radius:6px;background:var(--green-deep);color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+.petal{position:fixed;top:-30px;z-index:9;width:15px;height:21px;border-radius:80% 10% 70% 20%;background:linear-gradient(150deg,#fbd3cd,var(--pink));pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--drift),108vh) rotate(540deg);opacity:.5}}
+
+@media(max-width:700px){
+  .families,.venues{grid-template-columns:1fr}
+  .families{gap:1rem}
+  .day{grid-template-columns:5.6rem 1fr;gap:1.2rem}
+  .num{font-size:3.2rem}
+  .when{font-size:.95rem;line-height:1.35}
+  .close{padding-bottom:7rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cover,.flame{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <img src="assets/logo.jpeg" width="1024" height="1024" alt="Aayush Ki Khushbu: the couple's monogram with Shri Ram and Mata Sita, a lotus and the Ayodhya temple">
+  <button class="btn solid" id="open">Open the invitation</button>
+  <svg class="arrow" viewBox="0 0 320 24" aria-hidden="true">
+    <defs>
+      <linearGradient id="shaft" x1="0" x2="1"><stop stop-color="#f3c64a" stop-opacity="0"/><stop offset=".45" stop-color="#e0a91c"/><stop offset="1" stop-color="#f3c64a"/></linearGradient>
+      <g id="arrow"><rect x="0" y="11" width="296" height="2.4" fill="url(#shaft)"/><path d="M292 4l28 8.2-28 8.2 6-8.2z" fill="#f3c64a"/><path d="M96 12l-14-9h20l14 9-14 9H82z" fill="#ee9a94"/></g>
+    </defs>
+    <use href="#arrow"/>
+  </svg>
+</div>
+
+<main id="main">
+  <section class="welcome">
+    <div class="wrap">
+      <img class="ganesha" src="assets/ganesha.png" width="263" height="320" alt="Shri Ganesh">
+      <p class="invoke" lang="hi">॥ श्री गणेशाय नमः ॥ &nbsp; ॥ सीताराम ॥</p>
+      <h1>Aayush <span>&amp;</span> Khushbu</h1>
+      <p class="lead">With the divine blessings of Lord Ram and Maa Sita, we invite you to celebrate our wedding.</p>
+      <p class="dates">9 to 12 March 2027<br>Ayodhya and Kanpur</p>
+    </div>
+  </section>
+
+  <div class="band"></div>
+  <section class="verse">
+    <div class="wrap">
+      <blockquote lang="hi">जेहि कें जेहि पर सत्य सनेहू ।<br>सो तेहि मिलइ न कछु संदेहू ॥</blockquote>
+      <p>Where love is true and steadfast,<br>union follows without doubt.</p>
+    </div>
+  </section>
+  <div class="band"></div>
+
+  <section>
+    <div class="wrap center">
+      <h2>With the blessings of our elders</h2>
+      <div class="families">
+        <div><h3>Aayush</h3><p>Son of<br>Late Shri Hari Nath Misra<br>&amp; Smt. Shashi Misra</p></div>
+        <div class="and">&amp;</div>
+        <div><h3>Khushbu</h3><p id="brideParents"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bow" id="bow">
+    <canvas id="bowCanvas" aria-hidden="true"></canvas>
+    <h2>Shri Ram breaks the bow</h2>
+    <div class="bow-verse">
+      <blockquote lang="hi">तेहि छन राम मध्य धनु तोरा ।<br>भरे भुवन धुनि घोर कठोरा ॥</blockquote>
+      <p>In that instant Ram broke the bow at its middle,<br>and the thunder of it filled the worlds.</p>
+      <svg class="arrow" viewBox="0 0 320 24" aria-hidden="true"><use href="#arrow"/></svg>
+    </div>
+    <button class="btn" id="replay">Watch again</button>
+  </section>
+
+  <section class="events">
+    <div class="wrap">
+      <div class="center"><h2>The celebrations</h2><p class="count" id="count"></p></div>
+      <div class="days" id="days"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="center">Finding us</h2>
+      <div class="venues" id="venues"></div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+  <section class="close">
+    <div class="wrap">
+      <h2>Light a diya for us</h2>
+      <p id="diyaText" aria-live="polite">Tap each lamp to send your blessings.</p>
+      <div class="diyas" id="diyas"></div>
+      <p class="sign">Aayush aur Khushbu ka naya aagaaz,<br>aapke aane se banega khaas.</p>
+      <p>With love, the families of Aayush and Khushbu</p>
+      <div class="row">
+        <button class="btn solid" id="share">Share on WhatsApp</button>
+        <button class="btn" id="calendar">Add to calendar</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="btn" id="music" aria-label="Play music" hidden></button>
+<div id="toast" role="status"></div>
+<audio id="audio" src="assets/music.mp3" loop preload="none"></audio>
+
+<script>
+/* ---------- Edit the invitation details here ---------- */
+const brideParents = ["Shri Indrajeet Mishra", "& Smt. Sushma Mishra"];
+const venues = {
+  ayodhya: { name: "Kesarwani Seva Sadan", city: "Ayodhya",
+    address: "Ayodhya Devkali Road, Adarsh Nagar, Shakti Nagar Colony, Faizabad, Uttar Pradesh" },
+  kanpur: { name: "Rosewood Gardens", city: "Kanpur",
+    address: "W-2 Block, 84-85, Barra Bypass Rd, Juhi Kala, Juhi Kalan, Saket Nagar, Kanpur, Uttar Pradesh" }
+};
+const days = [
+  { date: "2027-03-09", venue: "ayodhya", events: ["Tilak & Godbharai", "Ring Ceremony"] },
+  { date: "2027-03-10", venue: "ayodhya", events: ["Haldi", "Barat"] },
+  { date: "2027-03-11", venue: "ayodhya", events: ["Vidai"] },
+  { date: "2027-03-12", venue: "kanpur",  events: ["Kirtan & Reception"] }
+];
+/* ------------------------------------------------------ */
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DAY = 864e5;
+const utc = d => new Date(d + "T00:00:00Z");
+
+$("brideParents").innerHTML = "Daughter of<br>" + brideParents.map(esc).join("<br>");
+
+$("days").innerHTML = days.map(d => {
+  const f = o => utc(d.date).toLocaleDateString("en-IN", { ...o, timeZone: "UTC" });
+  const v = venues[d.venue];
+  return `<div class="day"><div><div class="num">${f({ day: "numeric" })}</div><div class="when">${f({ month: "long" })}<br>${f({ weekday: "long" })}</div></div>
+    <ul>${d.events.map(e => `<li><h3>${esc(e)}</h3><p>${v.name}, ${v.city}</p></li>`).join("")}</ul></div>`;
+}).join("");
+
+$("venues").innerHTML = Object.entries(venues).map(([k, v]) =>
+  `<div><h3>${v.name}</h3><address>${v.address}</address><div class="row">
+    <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ", " + v.address)}">Get directions</a>
+    <button class="btn" data-copy="${k}">Copy address</button></div></div>`).join("");
+
+// Days remaining, counted by the date in India
+const today = utc(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }));
+const left = Math.round((utc(days[0].date) - today) / DAY);
+$("count").textContent = left > 1 ? `${left} days to go` : left === 1 ? "We begin tomorrow"
+  : today <= utc(days[days.length - 1].date) ? "The celebrations are under way" : "Thank you for celebrating with us";
+
+function toast(msg) {
+  $("toast").textContent = msg; $("toast").classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("show"), 2200);
+}
+
+function petals(n) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("i"); p.className = "petal";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.setProperty("--drift", Math.random() * 160 - 80 + "px");
+    p.style.animationDuration = 5 + Math.random() * 5 + "s";
+    p.style.animationDelay = Math.random() * 2 + "s";
+    p.onanimationend = () => p.remove();
+    document.body.append(p);
+  }
+}
+
+// Cover
+document.body.classList.add("closed");
+$("main").inert = true;
+$("open").onclick = () => {
+  $("cover").classList.add("shot");
+  setTimeout(() => $("cover").classList.add("open"), calm ? 0 : 550);
+  $("cover").inert = true;
+  document.body.classList.remove("closed");
+  $("main").inert = false;
+  $("music").hidden = false;
+  scrollTo(0, 0);
+  $("audio").play().catch(() => {});
+  petals(24);
+};
+
+// Music
+const audio = $("audio");
+audio.volume = .5;
+const musicIcon = (label, path) => { $("music").ariaLabel = label; $("music").innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="' + path + '"/></svg>'; };
+const showPlay = () => musicIcon("Play music", "M5 3l12 7-12 7z");
+showPlay();
+audio.onplay = () => musicIcon("Pause music", "M4 3h4v14H4zM12 3h4v14h-4z");
+audio.onpause = showPlay;
+$("music").onclick = () => audio.paused ? audio.play().catch(() => toast("Music could not be played")) : audio.pause();
+
+// The breaking of the bow: rises, is drawn, snaps at the middle, then the verse appears
+{
+  const scene = $("bow"), cv = $("bowCanvas"), g = cv.getContext("2d");
+  const SNAP = 3.9, END = 9;
+  let W, H, L, start = 0, raf = 0, sparks = [], snapped = false;
+  const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+  function size() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = scene.clientWidth; H = scene.clientHeight; L = Math.min(H * .29, W * .55);
+    cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
+  }
+
+  // One limb, from the grip at 0,0 to its tip. s is -1 for the upper limb, 1 for the lower.
+  const tip = f => [-L * (.2 + .34 * f), L * (1 - .16 * f)];
+  function limb(s, f) {
+    const [tx, ty] = tip(f);
+    const path = () => {
+      g.beginPath(); g.moveTo(0, 0);
+      g.bezierCurveTo(L * .16, s * L * .34, L * .06 - L * .1 * f, s * ty * .78, tx, s * ty);
+      g.quadraticCurveTo(tx - L * .05, s * (ty + L * .05), tx + L * .03, s * (ty + L * .11));
+    };
+    g.lineCap = "round";
+    for (const [w, c] of [[.085, "#7a4a08"], [.06, "#e0a91c"], [.018, "#fff0b5"]]) {
+      path(); g.lineWidth = L * w; g.strokeStyle = c; g.stroke();
+    }
+    // green grip with gold edging, following the curve of the limb
+    g.lineCap = "butt";
+    for (const [w, len, c] of [[.12, .19, "#fbdc83"], [.105, .165, "#0a7a3d"]]) {
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(0, s * L * len * .5, L * .045, s * L * len);
+      g.lineWidth = L * w; g.strokeStyle = c; g.stroke();
+    }
+  }
+
+  function glow(x, y, r, a, c) {
+    const q = g.createRadialGradient(x, y, 0, x, y, r);
+    q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = q; g.fillRect(0, 0, W, H);
+  }
+
+  function draw(t) {
+    const after = t - SNAP, cx = W / 2 + L * .15, cy = H * .54;
+    const pull = ease((t - 1.3) / 2.5), rise = ease(t / 1.3);
+    g.clearRect(0, 0, W, H);
+    g.save();
+    // slow push-in, a tremble as the bow strains, a jolt when it breaks
+    const zoom = 1 + .12 * ease(t / SNAP) - .12 * ease(after / 2);
+    const jolt = after > 0 ? 16 * Math.exp(-after * 4) : pull > .7 ? (pull - .7) * 7 : 0;
+    g.translate(W / 2 + (Math.random() - .5) * jolt, cy + (Math.random() - .5) * jolt);
+    g.scale(zoom, zoom); g.translate(-W / 2, -cy);
+
+    glow(cx, cy, L * 2.2, after < 0 ? .12 * rise + .3 * pull : .16 + .3 * Math.exp(-after), "217,165,20");
+    if (after < 0) {
+      g.globalAlpha = rise;
+      g.translate(cx, cy + (1 - rise) * H * .2);
+      const [tx, ty] = tip(pull);
+      g.beginPath(); g.moveTo(tx, -ty); g.lineTo(tx - L * .62 * pull, 0); g.lineTo(tx, ty);
+      g.strokeStyle = "#fff6d6"; g.lineWidth = 2; g.stroke();
+      limb(-1, pull); limb(1, pull);
+    } else {
+      const fall = after * after * H * .22;
+      g.globalAlpha = Math.max(0, 1 - after / 2.2);
+      for (const s of [-1, 1]) {
+        g.save();
+        g.translate(cx + s * after * L * .55, cy + s * L * .06 + fall - (s < 0 ? after * H * .16 : 0));
+        g.rotate(s * -after * .75);
+        limb(s, Math.max(0, 1 - after * 5));
+        g.restore();
+      }
+      g.globalAlpha = 1;
+      for (const p of sparks) {
+        const age = after / p.life; if (age > 1) continue;
+        const d = (1 - Math.exp(-after * 2.2)) / 2.2;
+        const x = cx + p.vx * d, y = cy + p.vy * d + after * after * 26;
+        g.globalAlpha = 1 - age; g.strokeStyle = p.c; g.lineWidth = p.r; g.lineCap = "round";
+        const k = .05 * Math.exp(-after * 2.2);
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x - p.vx * k, y - p.vy * k + .1); g.stroke();
+      }
+      const ring = after / 1.1;
+      if (ring < 1) {
+        g.globalAlpha = (1 - ring) * .8; g.strokeStyle = "#fbdc83"; g.lineWidth = 5 * (1 - ring) + .5;
+        g.beginPath(); g.arc(cx, cy, Math.max(W, H) * .7 * Math.sqrt(ring), 0, 7); g.stroke();
+      }
+    }
+    g.restore();
+    if (after > 0 && after < .9) { g.fillStyle = `rgba(255,244,205,${.75 * (1 - after / .9) ** 2})`; g.fillRect(0, 0, W, H); }
+  }
+
+  // A short crack of thunder, only while the music is on
+  let ac;
+  function thunder() {
+    if ($("audio").paused) return;
+    try {
+      ac = ac || new AudioContext();
+      const n = ac.sampleRate * 1.8, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 6);
+      const src = ac.createBufferSource(), low = ac.createBiquadFilter(), vol = ac.createGain();
+      src.buffer = buf; low.type = "lowpass"; vol.gain.value = .5;
+      low.frequency.setValueAtTime(3500, ac.currentTime);
+      low.frequency.exponentialRampToValueAtTime(90, ac.currentTime + .7);
+      src.connect(low).connect(vol).connect(ac.destination); src.start();
+    } catch {}
+  }
+
+  function frame(now) {
+    const t = (now - start) / 1000;
+    if (t >= SNAP && !snapped) {
+      snapped = true; thunder();
+      setTimeout(() => snapped && scene.classList.add("broken"), 900);
+    }
+    draw(t);
+    raf = t < END ? requestAnimationFrame(frame) : 0;
+  }
+
+  function play() {
+    cancelAnimationFrame(raf); size(); snapped = false; scene.classList.remove("broken");
+    sparks = Array.from({ length: 130 }, () => {
+      const a = Math.random() * 7, v = (.4 + Math.random() * 2.4) * L * 1.6;
+      return { vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + Math.random() * 3, life: 1.5 + Math.random() * 3,
+        c: ["#fbdc83", "#f3b52a", "#fff6d6", "#ee9a94"][Math.floor(Math.random() * 4)] };
+    });
+    start = performance.now(); raf = requestAnimationFrame(frame);
+  }
+
+  size();
+  addEventListener("resize", () => { size(); draw(calm || !raf ? END : (performance.now() - start) / 1000); });
+  $("replay").onclick = play;
+  if (calm) { draw(END); scene.classList.add("broken"); $("replay").hidden = true; }
+  else {
+    const seen = new IntersectionObserver(e => {
+      if (e[0].isIntersecting && !$("main").inert) { seen.disconnect(); play(); }
+    }, { threshold: .55 });
+    seen.observe(scene);
+  }
+}
+
+// Copy address
+$("venues").onclick = async e => {
+  const k = e.target.dataset.copy; if (!k) return;
+  const text = `${venues[k].name}, ${venues[k].address}`;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const t = document.createElement("textarea"); t.value = text; document.body.append(t);
+    t.select(); document.execCommand("copy"); t.remove();
+  }
+  toast("Address copied");
+};
+
+// Diyas
+$("diyas").innerHTML = Array.from({ length: 5 }, (_, i) => `<button class="diya" aria-pressed="false" aria-label="Diya ${i + 1}">
+  <svg viewBox="0 0 64 86" aria-hidden="true"><g class="flame"><path d="M32 12C42 28 44 36 40 44a9 9 0 0 1-16 0C20 36 23 28 32 12Z" fill="#ffb52e"/><path d="M32 28c5 8 6 12 3 17a4 4 0 0 1-6 0c-3-5-2-9 3-17Z" fill="#fff3b8"/></g>
+  <path d="M4 52c12 6 44 6 56 0-2 18-14 27-28 27S6 70 4 52Z" fill="#c8702f" stroke="#fbdc83" stroke-width="2"/><path d="M15 64c9 5 25 5 34 0" fill="none" stroke="#fbdc83" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/></svg></button>`).join("");
+$("diyas").onclick = e => {
+  const b = e.target.closest(".diya"); if (!b) return;
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  const n = document.querySelectorAll('.diya[aria-pressed="true"]').length;
+  $("diyaText").textContent = n === 5 ? "All five are lit. Thank you for your blessings."
+    : n ? `${n} of 5 lit.` : "Tap each lamp to send your blessings.";
+  if (n === 5) petals(30);
+};
+
+// Share
+$("share").onclick = () => {
+  const link = location.protocol.startsWith("http") ? "\n\n" + location.href.split("#")[0] : "";
+  const text = "Aayush and Khushbu are getting married!\n9 to 12 March 2027, Ayodhya and Kanpur.\n\nPlease join us with your family and blessings." + link;
+  open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+};
+
+// Calendar: one all-day entry per day, since timings are not fixed here
+$("calendar").onclick = () => {
+  const c = s => s.replace(/,/g, "\\,"), d8 = d => d.toISOString().slice(0, 10).replace(/-/g, "");
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Aayush Ki Khushbu//Invite//EN",
+    ...days.flatMap(d => ["BEGIN:VEVENT", `UID:${d.date}@aayush-ki-khushbu`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${d8(utc(d.date))}`, `DTEND;VALUE=DATE:${d8(new Date(+utc(d.date) + DAY))}`,
+      `SUMMARY:${c("Aayush & Khushbu: " + d.events.join(", "))}`,
+      `LOCATION:${c(venues[d.venue].name + ", " + venues[d.venue].address)}`, "END:VEVENT"]),
+    "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "aayush-ki-khushbu.ics"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+</script>
+</body>
+</html>
